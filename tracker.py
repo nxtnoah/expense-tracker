@@ -2,6 +2,7 @@ while True:
     print("Add\nList\nDelete\nTotals\nQuit")
     userinput = input("Enter your choice: ")
     userinput = userinput.lower();
+    userinput = userinput.strip()
     if userinput == "add":
         print("User has chosen to Add.\n")
     elif userinput == "list":
