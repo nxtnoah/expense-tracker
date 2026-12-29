@@ -36,7 +36,7 @@ def delete_expenses(expenses):
             print(f"{listnum}. {expense['Amount']} | {expense['Category']} | {expense['Date']}")
     deleted = int(input("What number do you want to delete?: "))
     deleted = deleted - 1
-    if deleted < 0 or deleted > len(expenses):
+    if deleted < 0 or deleted >= len(expenses):
         print("Enter a correct index value to delete.")
         return deleted
     expenses.pop(deleted)
