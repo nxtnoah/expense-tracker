@@ -31,7 +31,8 @@ expenses = load()
 # Deleting Expenses from the list.
 def delete_expenses(expenses):
     if not expenses:
-        print("No Expenses Addded yet.")
+        print("No Expenses Added yet.")
+        return
     for listnum, expense in enumerate(expenses, start=1):
             print(f"{listnum}. {expense['Amount']} | {expense['Category']} | {expense['Date']}")
     deleted = int(input("What number do you want to delete?: "))
