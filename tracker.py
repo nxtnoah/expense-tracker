@@ -1,9 +1,25 @@
 import json
+from datetime import datetime
 # Adding Expenses.
 def add_expense(expenses):
-    amount = float(input("Enter Amount: "))
+    try:
+        amount = float(input("Enter Amount: "))
+        if amount <= 0:
+            print("Invalid amount.")
+            return
+    except ValueError:
+        print("Enter a number please.")
+        return
     category = input("Enter Category: ")
+    if category.strip() == "":
+        print("Category cannot be empty.")
+        return
     date = input("Enter Date (YYYY-MM-DD): ")
+    try:
+        datetime.strptime(date, "%Y-%m-%d")
+    except ValueError:
+        print("Thats not a real date.")
+        return
     expenses.append({"Amount":amount,"Category":category,"Date":date})
 
 # List Expenses.
@@ -35,7 +51,11 @@ def delete_expenses(expenses):
         return
     for listnum, expense in enumerate(expenses, start=1):
             print(f"{listnum}. {expense['Amount']} | {expense['Category']} | {expense['Date']}")
-    deleted = int(input("What number do you want to delete?: "))
+    try:
+        deleted = int(input("What number do you want to delete?: "))
+    except ValueError:
+        print("Cannot be empty.")
+        return
     deleted = deleted - 1
     if deleted < 0 or deleted >= len(expenses):
         print("Enter a correct index value to delete.")
